@@ -10,49 +10,48 @@ An end-to-end clinical data analytics and machine learning platform built using 
 
 ---
 
-## 📊 Headline Metrics (Recall / AUC First)
+## 🔗 Project Links
 
-| Model | Recall (`<30` Days) | ROC-AUC | PR-AUC |
-|---|---|---|---|
-| **XGBoost Classifier** | **0.5466** | **0.6804** | **0.2403** |
-| **LightGBM Classifier** | **0.5435** | **0.6745** | **0.2403** |
-
-> 💡 **Clinical Evaluation Strategy**: Positive class prevalence is `~11.2%` (`<30` readmission). Because undetected high-risk patients carry significant clinical consequences, evaluation prioritized **Recall**, **PR-AUC**, and **ROC-AUC** over plain accuracy.
+- 💻 **GitHub Repository**: [https://github.com/Aum-gajjar/ReadmissionIQ-healthcare-analytics](https://github.com/Aum-gajjar/ReadmissionIQ-healthcare-analytics)
+- 🌐 **Live Web Application**: `Deployment Coming Soon` 🚀 *(Deploying to Render / Cloud Platform)*
 
 ---
 
-## 💡 Why This Project Matters
+## 📊 Headline Performance Metrics
 
-- **Healthcare Impact**: Hospital readmissions increase patient risk and medical costs. Early risk identification enables targeted post-discharge care.
-- **Imbalanced Data Challenge**: The dataset is highly imbalanced (`~11%` positive class), requiring specialized sampling techniques (SMOTE / class weighting) and custom metric evaluation.
-- **End-to-End Delivery**: Combines data auditing, automated cleaning, exploratory analysis, hypothesis testing, predictive modeling, and an interactive Flask clinical decision-support app.
+| Model | Recall (`<30` Days) | ROC-AUC | PR-AUC | Primary Use Case |
+|---|---|---|---|---|
+| **XGBoost Classifier** | **0.5466** | **0.6804** | **0.2403** | High-Recall Screening Candidate |
+| **LightGBM Classifier** | **0.5435** | **0.6745** | **0.2403** | Production Deployment Candidate |
+
+> 💡 **Evaluation Strategy**: Positive class prevalence is `~11.2%` (`<30` readmission). Because undetected high-risk patients carry high clinical costs, evaluation prioritized **Recall**, **PR-AUC**, and **ROC-AUC** over raw accuracy.
 
 ---
 
 ## 🛠️ My Contribution
 
-- **Exploratory Data Analysis (EDA)**: Conducted bivariate and multivariate statistical analyses to isolate key readmission drivers (prior inpatient visits, discharge disposition).
-- **Data Cleaning & Engineering Pipeline**: Developed automated data cleaning scripts treating missing values (`?`), removing expired/hospice cases, and encoding clinical features.
-- **Flask Web Application Architecture**: Built the responsive multi-page Flask application (analytics dashboards, model evaluation views, and patient risk predictor).
-- **Interactive Risk Predictor Workflow**: Implemented real-time form inputs and model inference pipelines to output patient readmission risk scores and risk tiers.
-- **Model Validation & Imbalance Handling**: Evaluated models focusing on **Recall**, **ROC-AUC**, and **PR-AUC** to maximize detection of high-risk patients.
+- **Exploratory Data Analysis (EDA)**: Conducted statistical analyses to isolate key readmission drivers (e.g., prior inpatient visits, discharge disposition).
+- **Data Engineering Pipeline**: Built automated cleaning scripts handling missing values (`?`), removing expired/hospice cases, and transforming clinical features.
+- **Flask Web Application**: Developed responsive Flask application routes (analytics dashboards, model evaluation views, and patient risk predictor).
+- **Interactive Risk Predictor**: Implemented patient form inputs and model inference pipelines generating real-time risk scores and stratification.
+- **Imbalance Handling & Validation**: Addressed class imbalance using SMOTE and class-weighting, validating performance via Recall and ROC-AUC curves.
 
 ---
 
-## ⚡ Key Results (Quick Recruiter View)
+## 💡 Clinical Impact & Findings
 
-- **Primary Risk Signal**: Prior inpatient hospital visits (`number_inpatient`) is the strongest single predictor of 30-day readmission.
-- **Best Deployment Candidate**: LightGBM and XGBoost demonstrated optimal balance of high recall and fast inference times.
-- **Practical Clinical Focus**: Maximized recall for high-risk patients while establishing threshold tuning to manage false positives.
+- **Key Predictor**: Prior inpatient hospital utilization (`number_inpatient`) is the single strongest predictor of 30-day readmission.
+- **Model Efficiency**: LightGBM achieved near-identical recall to XGBoost while executing significantly faster inference times suitable for web application integration.
+- **Practical Application**: Formulated threshold tuning strategies to maximize detection of high-risk patients while managing false-positive rates.
 
 ---
 
-## 📸 Web Interface Previews
+## 📸 Web Application Screenshots
 
 ### 1. Executive Dashboard
 ![Executive Dashboard](healthcare_app/static/screenshots/main_dashboard.png)
 
-### 2. Exploratory Analytics & Data Insights
+### 2. Exploratory Data Analytics
 ![EDA Dashboard](healthcare_app/static/screenshots/eda.png)
 
 ### 3. Patient Readmission Risk Predictor
@@ -93,7 +92,7 @@ ReadmissionIQ-healthcare-analytics/
 
 ---
 
-## ⚙️ Quick Start & Run Instructions
+## ⚙️ Quick Start & Local Setup
 
 ```bash
 # Clone the repository
@@ -113,7 +112,7 @@ pip install -r requirements.txt
 # Run the Flask Web App
 python healthcare_app/app.py
 ```
-Open your browser and navigate to `http://127.0.0.1:5000`.
+Access the application at `http://127.0.0.1:5000`.
 
 ---
 

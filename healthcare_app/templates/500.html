@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}500 Internal Server Error{% endblock %}
+{% block breadcrumb %}500 Internal Error{% endblock %}
+
+{% block content %}
+<div class="card p-32 text-center fade-up" style="max-width: 600px; margin: 40px auto; text-align: center;">
+  <div style="font-size: 64px; font-weight: 800; color: var(--red); line-height: 1; font-family: var(--font-display);">500</div>
+  <h2 class="mt-16 mb-8" style="font-size: 24px; font-weight: 700;">Internal Server Error</h2>
+  <p class="text-secondary mb-24" style="color: var(--text-secondary); margin-bottom: 24px;">
+    An unexpected server error occurred while processing your request. Please try again later or return to the main dashboard.
+  </p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+    <i data-feather="home"></i> Return to Dashboard
+  </a>
+</div>
+{% endblock %}

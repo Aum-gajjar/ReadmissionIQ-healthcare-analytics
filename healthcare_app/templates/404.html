@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}404 Page Not Found{% endblock %}
+{% block breadcrumb %}404 Not Found{% endblock %}
+
+{% block content %}
+<div class="card p-32 text-center fade-up" style="max-width: 600px; margin: 40px auto; text-align: center;">
+  <div style="font-size: 64px; font-weight: 800; color: var(--blue); line-height: 1; font-family: var(--font-display);">404</div>
+  <h2 class="mt-16 mb-8" style="font-size: 24px; font-weight: 700;">Page Not Found</h2>
+  <p class="text-secondary mb-24" style="color: var(--text-secondary); margin-bottom: 24px;">
+    The requested URL was not found on the server. Please check your spelling or navigate back to the main dashboard.
+  </p>
+  <a href="{{ url_for('index') }}" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px;">
+    <i data-feather="home"></i> Return to Dashboard
+  </a>
+</div>
+{% endblock %}

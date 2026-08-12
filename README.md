@@ -6,56 +6,33 @@
 [![Scikit-Learn](https://img.shields.io/badge/scikit--learn-1.3%2B-orange?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
-An end-to-end clinical data analytics and machine learning solution built to predict 30-day hospital readmission risks in diabetic patients across 130 US hospitals. **ReadmissionIQ** integrates data audit, automated cleaning, hypothesis testing, predictive LightGBM modeling, and an interactive Flask web interface for clinical decision support.
+An end-to-end clinical data analytics and machine learning platform built to predict 30-day hospital readmission risks in diabetic patients across 130 US hospitals. **ReadmissionIQ** integrates clinical data auditing, automated preprocessing, statistical hypothesis testing, predictive LightGBM modeling, and an interactive Flask web interface.
 
 ---
 
 ## 🌟 Key Features
 
-- **🔍 Clinical Data Audit & Cleaning**: Automated identification and treatment of missing data, impossible discharge dispositions (e.g., Hospice/Expired), and high-cardinality features.
+- **🔍 Clinical Data Audit & Cleaning**: Automated identification and treatment of missing values, impossible discharge dispositions (e.g., Hospice/Expired), and high-cardinality features.
 - **📊 Interactive Exploratory Data Analysis (EDA)**: Dynamic charts analyzing patient age distributions, admission types, diagnostic categories, and readmission patterns.
 - **🧪 Statistical Hypothesis Testing**: Rigorous Chi-Square and t-tests evaluating clinical hypothesis metrics (e.g., number of inpatient visits vs. readmission rate).
-- **🤖 LightGBM Machine Learning Model**: Optimized ensemble classifier predicting binary readmission risk (`<30 days`) with feature importance analysis.
-- **💻 Interactive Flask Clinical App**: Responsive web interface allowing clinicians to input patient metrics and obtain real-time readmission risk scores with risk stratification.
+- **🤖 LightGBM Machine Learning Model**: Optimized ensemble classifier predicting binary readmission risk (`<30 days`) with feature importance ranking.
+- **💻 Interactive Flask Clinical App**: Responsive web dashboard allowing clinicians to input patient metrics and obtain real-time readmission risk scores with risk stratification.
 
 ---
 
-## 📸 Web Interface Previews
+## 📸 Web Interface
 
-> [!TIP]
-> *Replace the placeholder image links below with your web interface screenshots once captured.*
-
-### 1. Executive Dashboard & Overview
-```
-+-----------------------------------------------------------------------+
-|  [ Screenshot Placeholder: Main Dashboard & Clinical Overview ]        |
-|  healthcare_app/static/screenshots/dashboard.png                      |
-+-----------------------------------------------------------------------+
-```
+### 1. Executive Dashboard
+![Executive Dashboard](healthcare_app/static/screenshots/main_dashboard.png)
 
 ### 2. Exploratory Analytics & Data Insights
-```
-+-----------------------------------------------------------------------+
-|  [ Screenshot Placeholder: EDA & Statistical Distributions ]           |
-|  healthcare_app/static/screenshots/eda_dashboard.png                 |
-+-----------------------------------------------------------------------+
-```
+![EDA Dashboard](healthcare_app/static/screenshots/eda.png)
 
-### 3. Patient Readmission Predictor
-```
-+-----------------------------------------------------------------------+
-|  [ Screenshot Placeholder: Patient Risk Prediction Form & Results ]   |
-|  healthcare_app/static/screenshots/predictor.png                      |
-+-----------------------------------------------------------------------+
-```
+### 3. Patient Readmission Risk Predictor
+![Patient Risk Predictor](healthcare_app/static/screenshots/predictor.png)
 
 ### 4. Model Evaluation & Benchmarks
-```
-+-----------------------------------------------------------------------+
-|  [ Screenshot Placeholder: Model Performance Metrics & Feature Charts ] |
-|  healthcare_app/static/screenshots/model_eval.png                     |
-+-----------------------------------------------------------------------+
-```
+![Model Performance](healthcare_app/static/screenshots/model_eval.png)
 
 ---
 
@@ -69,7 +46,7 @@ ReadmissionIQ-healthcare-analytics/
 ├── docs/                      # Project proposals & clinical data dictionaries
 ├── healthcare_app/            # Flask Web Application
 │   ├── app.py                 # Main Flask application entry point
-│   ├── static/                # CSS styles, assets, & screenshot placeholders
+│   ├── static/                # CSS styles, assets, & screenshots
 │   ├── templates/             # Jinja2 HTML5 responsive UI views
 │   └── utils/                 # Data loaders, model evaluation, & helpers
 ├── models/                    # Serialized LightGBM classifier & preprocessor

@@ -8,6 +8,7 @@ risk scorer derived from EDA findings so the predict page always works.
 import os
 import json
 import pickle
+from functools import lru_cache
 import numpy as np
 from pathlib import Path
 
@@ -18,8 +19,12 @@ if not (MODEL_DIR / "lightgbm_model.pkl").exists():
     MODEL_DIR = Path(__file__).parent.parent.parent / "models"
 
 
-def _load_artifact(filename):
-    """Try to load a pickle artifact; return None if not found."""
+@lru_cache(maxsize=16)
+def _load_artifact(filename: str):
+    """
+    Load a pickle artifact and cache it in memory (Singleton pattern).
+    Subsequent calls retrieve the in-memory object in microseconds without disk I/O.
+    """
     path = MODEL_DIR / filename
     if path.exists():
         try:
@@ -30,8 +35,9 @@ def _load_artifact(filename):
     return None
 
 
-def load_model_metadata():
-    """Load metadata.json if it exists."""
+@lru_cache(maxsize=1)
+def load_model_metadata() -> dict:
+    """Load metadata.json if it exists (cached in memory)."""
     path = MODEL_DIR / "metadata.json"
     if path.exists():
         try:
@@ -40,6 +46,12 @@ def load_model_metadata():
         except Exception:
             pass
     return {}
+
+
+def clear_model_cache():
+    """Clear in-memory cached artifacts and metadata."""
+    _load_artifact.cache_clear()
+    load_model_metadata.cache_clear()
 
 
 def predict_readmission(form_data: dict) -> dict:
